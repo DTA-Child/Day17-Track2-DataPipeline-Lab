@@ -23,6 +23,6 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ../pipeline:/opt/airflow/dags/pipeline
-      - ../data:/opt/airflow/data
+      - ../data:/opt/airflow/dags/data
     ports: ["8080:8080"]
     command: standalone
