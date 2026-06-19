@@ -15,3 +15,6 @@ datasets/
 # stray student-simulation copies (never part of the lab)
 student-*/
 verify-*/
+
+# dbt user config (auto-generated, machine-specific)
+dbt_project/.user.yml

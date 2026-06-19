@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainstorm Pipeline PDF — Presentation</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#000; }
+
+.h-display { font-family:'Inter Tight','IBM Plex Sans',system-ui,sans-serif; font-weight:800; letter-spacing:-0.03em; }
+.h-title   { font-family:'Inter Tight','IBM Plex Sans',system-ui,sans-serif; font-weight:700; letter-spacing:-0.015em; }
+.h-label   { font-family:'IBM Plex Sans',system-ui,sans-serif; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+.mono      { font-family:'JetBrains Mono','Fira Code','SF Mono',monospace; }
+
+#viewport {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  background:#000;
+}
+
+.slide-container {
+  display:none;
+  position:relative;
+  width:1920px; height:1080px;
+  overflow:hidden;
+  transform-origin:center center;
+}
+.slide-container.active { display:block; }
+
+#progress-bar {
+  position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#00b4d8,#48cae4);
+  z-index:9999; transition:width 0.3s ease; pointer-events:none;
+}
+
+#counter {
+  position:fixed; bottom:24px; right:32px; z-index:9999;
+  font-family:'JetBrains Mono','Fira Code','SF Mono',monospace;
+  font-size:16px; color:rgba(255,255,255,0.55);
+  pointer-events:none;
+}
+
+#hint {
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:10000;
+  font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:22px; color:rgba(255,255,255,0.7);
+  letter-spacing:0.04em; pointer-events:none;
+  opacity:1; transition:opacity 1s ease;
+}
+#hint.hidden { opacity:0; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="counter"></div>
+<div id="hint">← → arrows to navigate &nbsp;|&nbsp; F for fullscreen</div>
+
+<div id="viewport">
+
+<!-- Slide 01 -->
+<div class="slide-container" data-screen-label="01 Cover" style="position:relative; width:1920px; height:1080px; overflow:hidden; background: radial-gradient(ellipse 1400px 900px at 75% 30%, #0d4a6e 0%, #0a2540 45%, #051d2e 100%);">
+
+  <!-- ambient wave shapes -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:-200px; top:680px; width:2400px; height:600px; z-index:1; opacity:0.18; background: radial-gradient(ellipse 1000px 300px at 50% 0%, #00b4d8 0%, transparent 70%);"></div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1400px; top:-100px; width:600px; height:600px; z-index:1; border-radius:50%; background: radial-gradient(circle, rgba(72,202,228,0.25) 0%, transparent 65%); filter: blur(20px);"></div>
+
+  <!-- thin grid lines -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:0; width:1px; height:1080px; z-index:2; background: linear-gradient(180deg, transparent 0%, rgba(144,224,239,0.18) 30%, rgba(144,224,239,0.18) 70%, transparent 100%);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1780px; top:0; width:1px; height:1080px; z-index:2; background: linear-gradient(180deg, transparent 0%, rgba(144,224,239,0.18) 30%, rgba(144,224,239,0.18) 70%, transparent 100%);"></div>
+
+  <!-- top label -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:120px; width:800px; z-index:10; display:flex; align-items:center; gap:18px;">
+    <div style="width:48px; height:2px; background:#00b4d8;"></div>
+    <span class="h-label" style="font-size:18px; color:#90e0ef;">THỬ THÁCH BỔ SUNG · NGÀY 17 </span>
+  </div>
+
+  <!-- main title -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:200px; width:1640px; z-index:10;">
+    <h1 class="h-display" style="margin:0; font-size:140px; line-height:0.95; color:#ffffff;">
+      Từ <span style="color:#48cae4; font-style:italic; font-weight:500;">PDF lộn xộn</span><br>
+      đến <span style="background: linear-gradient(90deg, #00f0ff 0%, #90e0ef 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">dữ liệu có cấu trúc.</span>
+    </h1>
+  </div>
+
+  <!-- subtitle -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:660px; width:1200px; z-index:10;">
+    <p style="margin:0; font-size:30px; line-height:1.4; color:#caf0f8; font-weight:300;">
+      Brainstorm pipeline AI để trích xuất dữ liệu thiết bị mạng<br>
+      từ hàng nghìn PDF báo giá đa dạng của nhà cung cấp.
+    </p>
+  </div>
+
+  <!-- bottom strip -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:920px; width:1640px; height:1px; z-index:5; background: linear-gradient(90deg, #00b4d8 0%, rgba(0,180,216,0.15) 100%);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:950px; width:600px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; margin-bottom:6px;">LOẠI VẤN ĐỀ</div>
+    <div style="font-size:20px; color:#ffffff; font-family:'Inter Tight'; font-weight:500;">Không có cấu trúc · OCR · Trích xuất LLM</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:780px; top:950px; width:600px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; margin-bottom:6px;">ĐÁNH GIÁ THEO</div>
+    <div style="font-size:20px; color:#ffffff; font-family:'Inter Tight'; font-weight:500;">Chất lượng đánh giá · đánh đổi rõ ràng</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1380px; top:950px; width:400px; z-index:10; text-align:right;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; margin-bottom:6px;">ĐỊNH DẠNG</div>
+    <div style="font-size:20px; color:#ffffff; font-family:'Inter Tight'; font-weight:500;">12 slide · phiên brainstorm</div>
+  </div>
+
+  <!-- decorative pdf→data icon top-right -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1480px; top:380px; width:280px; height:200px; z-index:5; opacity:0.9;">
+    <svg viewBox="0 0 280 200" width="280" height="200">
+      <rect x="10" y="20" width="90" height="120" rx="6" fill="none" stroke="#48cae4" stroke-width="2"/>
+      <rect x="20" y="40" width="60" height="3" fill="#90e0ef"/>
+      <rect x="20" y="52" width="70" height="3" fill="#90e0ef"/>
+      <rect x="20" y="64" width="55" height="3" fill="#90e0ef"/>
+      <rect x="20" y="80" width="70" height="3" fill="#90e0ef" opacity="0.5"/>
+      <rect x="20" y="92" width="50" height="3" fill="#90e0ef" opacity="0.5"/>
+      <text x="55" y="135" font-family="JetBrains Mono" font-size="11" fill="#48cae4" text-anchor="middle">PDF</text>
+
+      <path d="M 115 90 L 165 90" stroke="#00f0ff" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="160,85 170,90 160,95" fill="#00f0ff"/>
+
+      <rect x="180" y="20" width="90" height="120" rx="6" fill="#00b4d8" opacity="0.12" stroke="#00f0ff" stroke-width="2"/>
+      <text x="225" y="55" font-family="JetBrains Mono" font-size="9" fill="#90e0ef" text-anchor="middle">{</text>
+      <text x="225" y="72" font-family="JetBrains Mono" font-size="9" fill="#caf0f8" text-anchor="middle">sku, qty,</text>
+      <text x="225" y="86" font-family="JetBrains Mono" font-size="9" fill="#caf0f8" text-anchor="middle">spec, price</text>
+      <text x="225" y="100" font-family="JetBrains Mono" font-size="9" fill="#90e0ef" text-anchor="middle">}</text>
+      <text x="225" y="135" font-family="JetBrains Mono" font-size="11" fill="#48cae4" text-anchor="middle">JSON</text>
+    </svg>
+  </div>
+
+</div>
+
+<!-- Slide 02 -->
+<div class="slide-container" data-screen-label="02 Problem" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <!-- left accent rail -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">BƯỚC&nbsp;01 · VẤN ĐỀ</div>
+  </div>
+
+  <!-- header -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:100px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#0077b6; margin-bottom:14px;">— CHỌN MỘT VẤN ĐỀ THỰC TẾ</div>
+    <h1 class="h-display" style="margin:0; font-size:88px; line-height:1.0; color:#0a2540;">
+      PDF nhà cung cấp → cơ sở dữ liệu <span style="color:#0077b6;">thiết bị mạng</span>.
+    </h1>
+  </div>
+
+  <!-- problem box -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:340px; width:1080px; height:600px; z-index:1; background:#ffffff; border-radius:8px; box-shadow: 0 4px 28px rgba(10,37,64,0.08); border-left:6px solid #00b4d8;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:374px; width:1000px; z-index:10;">
+    <div class="h-label" style="font-size:16px; color:#0077b6; margin-bottom:14px;">NHIỆM VỤ</div>
+    <p class="h-title" style="margin:0; font-size:32px; line-height:1.35; color:#0a2540;">
+      Xây dựng pipeline AI tự động để trích xuất <span style="color:#0077b6;">SKU, thông số kỹ thuật, số lượng và đơn giá</span> từ các PDF báo giá và hợp đồng đa dạng của hàng chục nhà cung cấp thiết bị mạng khác nhau.
+    </p>
+  </div>
+
+  <!-- divider inside card -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:200px; top:640px; width:1000px; height:1px; z-index:5; background:#caf0f8;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:672px; width:1000px; z-index:10;">
+    <div class="h-label" style="font-size:16px; color:#0077b6; margin-bottom:14px;">TẠI SAO KHÓ (SỰ LỘN XỘN THỰC TẾ)</div>
+    <ul style="margin:0; padding-left:24px; font-size:22px; line-height:1.55; color:#0a2540;">
+      <li>Mỗi PDF của nhà cung cấp có <strong>bố cục bảng riêng</strong> — đa cột, ô gộp, trang quét.</li>
+      <li>Trộn lẫn giữa <strong>PDF kỹ thuật số</strong> và <strong>ảnh quét báo giá in</strong> — chất lượng OCR dao động mạnh.</li>
+      <li>Dấu tiếng Việt + thuật ngữ chuyên ngành: <span class="mono" style="font-size:19px; color:#0077b6;">"cáp quang 4 core"</span>, <span class="mono" style="font-size:19px; color:#0077b6;">"ODF 24FO"</span>.</li>
+      <li>Đầu xuất vào <strong>cơ sở dữ liệu kho hàng</strong> — sai SKU = sai tồn kho = mất tiền thực.</li>
+    </ul>
+  </div>
+
+  <!-- right side: 3 metric cards -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1280px; top:340px; width:480px; height:184px; z-index:1; background:#0a2540; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1314px; top:368px; width:412px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#48cae4; margin-bottom:10px;">QUY MÔ</div>
+    <div class="h-display" style="font-size:64px; color:#ffffff; line-height:1;">10.000+</div>
+    <div style="font-size:18px; color:#90e0ef; margin-top:8px;">tệp PDF / quý từ hơn 40 nhà cung cấp</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1280px; top:548px; width:480px; height:184px; z-index:1; background:#0077b6; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1314px; top:576px; width:412px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#caf0f8; margin-bottom:10px;">TẦN SUẤT</div>
+    <div class="h-display" style="font-size:64px; color:#ffffff; line-height:1;">Hàng đêm</div>
+    <div style="font-size:18px; color:#caf0f8; margin-top:8px;">Xử lý theo lô — không thời gian thực. Chu kỳ mua sắm = theo ngày, không phải giây.</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1280px; top:756px; width:480px; height:184px; z-index:1; background:#00b4d8; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1314px; top:784px; width:412px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#ffffff; margin-bottom:10px;">YÊU CẦU CHẤT LƯỢNG</div>
+    <div class="h-display" style="font-size:64px; color:#ffffff; line-height:1;">≥ 99%</div>
+    <div style="font-size:18px; color:#f0f9fb; margin-top:8px;">Độ chính xác khớp SKU trước khi tự động nạp vào cơ sở dữ liệu kho.</div>
+  </div>
+
+  <!-- footer page-num -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1010px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">02 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 03 -->
+<div class="slide-container" data-screen-label="03 Constraints" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">BƯỚC&nbsp;01 · RÀNG BUỘC</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:100px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#0077b6; margin-bottom:14px;">— CÁC RÀNG BUỘC THỰC TẾ CHÚNG TA ĐỐI MẶT</div>
+    <h1 class="h-display" style="margin:0; font-size:80px; line-height:1.0; color:#0a2540;">
+      Các ràng buộc <span style="color:#0077b6;">định hình</span> thiết kế.
+    </h1>
+    <p style="margin:18px 0 0 0; font-size:24px; color:#5a7a8c; max-width:1300px;">Chỉ rõ ràng buộc từ đầu giúp chúng ta tránh thiết kế quá phức tạp. Mỗi ràng buộc bên dưới loại bỏ một nhánh giải pháp.</p>
+  </div>
+
+  <!-- 4 constraint columns -->
+  <!-- C1 Time to market -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:360px; width:400px; height:580px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.08);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:360px; width:400px; height:8px; z-index:2; background:#00b4d8; border-radius:10px 10px 0 0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:196px; top:400px; width:328px; z-index:10;">
+    <div class="h-display" style="font-size:56px; color:#0a2540; line-height:1;">01</div>
+    <div class="h-label" style="font-size:14px; color:#0077b6; margin-top:18px;">THỜI GIAN RA THỊ TRƯỜNG</div>
+    <div class="h-title" style="font-size:28px; color:#0a2540; margin-top:8px; line-height:1.25;">Ra mắt trong vài tuần, không phải vài tháng.</div>
+    <p style="font-size:18px; line-height:1.55; color:#5a7a8c; margin-top:18px;">Không có thời gian để huấn luyện và chạy mô hình cục bộ. Chúng ta <strong style="color:#0a2540;">thuê trí tuệ qua API</strong> trước, nội bộ hóa sau nếu chi phí đòi hỏi.</p>
+    <div style="margin-top:24px; padding:10px 14px; background:#f0f9fb; border-radius:6px; font-size:14px; color:#0077b6;" class="mono">→ loại bỏ "huấn luyện agent cục bộ trước"</div>
+  </div>
+
+  <!-- C2 Noise -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:580px; top:360px; width:400px; height:580px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.08);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:580px; top:360px; width:400px; height:8px; z-index:2; background:#0077b6; border-radius:10px 10px 0 0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:616px; top:400px; width:328px; z-index:10;">
+    <div class="h-display" style="font-size:56px; color:#0a2540; line-height:1;">02</div>
+    <div class="h-label" style="font-size:14px; color:#0077b6; margin-top:18px;">MỨC NHIỄU</div>
+    <div class="h-title" style="font-size:28px; color:#0a2540; margin-top:8px; line-height:1.25;">Cao và không giới hạn.</div>
+    <p style="font-size:18px; line-height:1.55; color:#5a7a8c; margin-top:18px;">Bảng, ô gộp, bố cục hai cột, dấu đóng đè lên văn bản, thuật ngữ riêng của nhà cung cấp. Schema <strong style="color:#0a2540;">không ổn định</strong> — thay đổi theo từng nhà cung cấp.</p>
+    <div style="margin-top:24px; padding:10px 14px; background:#f0f9fb; border-radius:6px; font-size:14px; color:#0077b6;" class="mono">→ loại bỏ "chỉ dùng regex / Tesseract"</div>
+  </div>
+
+  <!-- C3 Quality -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1000px; top:360px; width:400px; height:580px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.08);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1000px; top:360px; width:400px; height:8px; z-index:2; background:#0a2540; border-radius:10px 10px 0 0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1036px; top:400px; width:328px; z-index:10;">
+    <div class="h-display" style="font-size:56px; color:#0a2540; line-height:1;">03</div>
+    <div class="h-label" style="font-size:14px; color:#0077b6; margin-top:18px;">YÊU CẦU CHẤT LƯỢNG</div>
+    <div class="h-title" style="font-size:28px; color:#0a2540; margin-top:8px; line-height:1.25;">Chính xác cấp kho hàng.</div>
+    <p style="font-size:18px; line-height:1.55; color:#5a7a8c; margin-top:18px;">Đầu xuất vào cơ sở dữ liệu tồn kho. Một SKU trích xuất sai là một lệnh mua sai. Chúng ta cần đường dẫn <strong style="color:#0a2540;">cách ly + đánh giá thủ công</strong>, không phải chỉ số tổng hợp.</p>
+    <div style="margin-top:24px; padding:10px 14px; background:#f0f9fb; border-radius:6px; font-size:14px; color:#0077b6;" class="mono">→ bắt buộc cổng kiểm duyệt</div>
+  </div>
+
+  <!-- C4 Cost -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1420px; top:360px; width:400px; height:580px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.08);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1420px; top:360px; width:400px; height:8px; z-index:2; background:#48cae4; border-radius:10px 10px 0 0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1456px; top:400px; width:328px; z-index:10;">
+    <div class="h-display" style="font-size:56px; color:#0a2540; line-height:1;">04</div>
+    <div class="h-label" style="font-size:14px; color:#0077b6; margin-top:18px;">KHUNG CHI PHÍ</div>
+    <div class="h-title" style="font-size:28px; color:#0a2540; margin-top:8px; line-height:1.25;">Chi phí API chiếm ưu thế.</div>
+    <p style="font-size:18px; line-height:1.55; color:#5a7a8c; margin-top:18px;">Với hơn 10.000 tệp, lệnh gọi Vision API chiếm <strong style="color:#0a2540;">~80%</strong> chi phí pipeline. Cache theo hash tệp và chạy idempotent không phải tính năng thêm — đó là sự sống còn.</p>
+    <div style="margin-top:24px; padding:10px 14px; background:#f0f9fb; border-radius:6px; font-size:14px; color:#0077b6;" class="mono">→ bắt buộc hash-cache</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1010px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">03 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 04 -->
+<div class="slide-container" data-screen-label="04 Questions" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#0a2540;">
+
+  <!-- ambient -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1300px; top:-200px; width:900px; height:900px; z-index:1; border-radius:50%; background:radial-gradient(circle, rgba(0,180,216,0.18) 0%, transparent 60%); filter:blur(40px);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:100px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#48cae4; margin-bottom:14px;">— BƯỚC 02 · BRAINSTORM (TRỌNG TÂM)</div>
+    <h1 class="h-display" style="margin:0; font-size:88px; line-height:1.0; color:#ffffff;">
+      5 câu hỏi chúng ta chọn để đi <span style="color:#48cae4; font-style:italic; font-weight:500;">sâu</span>.
+    </h1>
+    <p style="margin:18px 0 0 0; font-size:24px; color:#caf0f8; max-width:1500px; font-weight:300;">Từ 10 câu hỏi mở trong đề bài, chúng ta chọn những câu <strong style="color:#ffffff;">mang trọng tải</strong> cho bài toán này. Một câu trả lời thực tế kèm đánh đổi tốt hơn mười câu trả lời hời hợt.</p>
+  </div>
+
+  <!-- 5 question chips arranged as a 2x3 grid (1 cell wide-spanning at end) -->
+  <!-- Q1 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:380px; width:540px; height:200px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(72,202,228,0.35); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:172px; top:404px; width:476px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <span class="mono" style="font-size:14px; color:#00b4d8;">Q1</span>
+      <span class="h-label" style="font-size:13px; color:#90e0ef;">NGUỒN &amp; HÌNH THỨC</span>
+    </div>
+    <div class="h-title" style="font-size:30px; color:#ffffff; margin-top:14px; line-height:1.2;">OCR truyền thống hay AI-vision OCR?</div>
+    <div style="font-size:16px; color:#90e0ef; margin-top:14px;">→ slide 05</div>
+  </div>
+
+  <!-- Q2 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:700px; top:380px; width:540px; height:200px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(72,202,228,0.35); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:732px; top:404px; width:476px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <span class="mono" style="font-size:14px; color:#00b4d8;">Q2</span>
+      <span class="h-label" style="font-size:13px; color:#90e0ef;">HỢP ĐỒNG &amp; CHẤT LƯỢNG</span>
+    </div>
+    <div class="h-title" style="font-size:30px; color:#ffffff; margin-top:14px; line-height:1.2;">JSON trực tiếp, hay Markdown làm tầng trung gian?</div>
+    <div style="font-size:16px; color:#90e0ef; margin-top:14px;">→ slide 06</div>
+  </div>
+
+  <!-- Q3 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1260px; top:380px; width:540px; height:200px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(72,202,228,0.35); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1292px; top:404px; width:476px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <span class="mono" style="font-size:14px; color:#00b4d8;">Q3</span>
+      <span class="h-label" style="font-size:13px; color:#90e0ef;">CHI PHÍ &amp; VẬN HÀNH</span>
+    </div>
+    <div class="h-title" style="font-size:30px; color:#ffffff; margin-top:14px; line-height:1.2;">80% hóa đơn ở đâu — và chúng ta cache gì?</div>
+    <div style="font-size:16px; color:#90e0ef; margin-top:14px;">→ slide 07</div>
+  </div>
+
+  <!-- Q4 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:608px; width:540px; height:200px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(72,202,228,0.35); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:172px; top:632px; width:476px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <span class="mono" style="font-size:14px; color:#00b4d8;">Q4</span>
+      <span class="h-label" style="font-size:13px; color:#90e0ef;">BỐI CẢNH VIỆT NAM</span>
+    </div>
+    <div class="h-title" style="font-size:30px; color:#ffffff; margin-top:14px; line-height:1.2;">Chuẩn hóa thuật ngữ &amp; dấu như thế nào thành SKU?</div>
+    <div style="font-size:16px; color:#90e0ef; margin-top:14px;">→ slide 08</div>
+  </div>
+
+  <!-- Q5 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:700px; top:608px; width:540px; height:200px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(72,202,228,0.35); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:732px; top:632px; width:476px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:14px;">
+      <span class="mono" style="font-size:14px; color:#00b4d8;">Q5</span>
+      <span class="h-label" style="font-size:13px; color:#90e0ef;">NGỮ NGHĨA THẤT BẠI</span>
+    </div>
+    <div class="h-title" style="font-size:30px; color:#ffffff; margin-top:14px; line-height:1.2;">Cái gì bị từ chối — và tại sao nói không với agent cục bộ.</div>
+    <div style="font-size:16px; color:#90e0ef; margin-top:14px;">→ slide 09</div>
+  </div>
+
+  <!-- meta block right -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1260px; top:608px; width:540px; height:200px; z-index:2; background:linear-gradient(135deg, #00b4d8 0%, #0077b6 100%); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1292px; top:632px; width:476px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#caf0f8;">BỎ QUA CÓ CHỦ ĐÍCH</div>
+    <div class="h-title" style="font-size:24px; color:#ffffff; margin-top:14px; line-height:1.3;">Xử lý theo lô hay luồng · Tỷ lệ huấn luyện/phục vụ · RAG hay KG</div>
+    <div style="font-size:15px; color:#caf0f8; margin-top:12px; line-height:1.4;">Mua sắm là lô hàng đêm; chúng ta phục vụ truy vấn DB, không phải mô hình. Không mang trọng tải — đã được trả lời bởi các ràng buộc.</div>
+  </div>
+
+  <!-- big quote -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:870px; width:1660px; height:90px; z-index:2; background:rgba(72,202,228,0.08); border-left:4px solid #48cae4; border-radius:4px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:170px; top:892px; width:1600px; z-index:10;">
+    <p style="margin:0; font-size:24px; color:#caf0f8; font-style:italic; line-height:1.4;">"Không có một câu trả lời đúng duy nhất. Bạn được đánh giá dựa trên chất lượng đánh giá: <strong style="color:#ffffff; font-style:normal;">bạn có đặt câu hỏi đúng không, bạn có chỉ rõ đánh đổi không, bạn có từ chối phương án sai vì lý do cụ thể không.</strong>"</p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:1010px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono" style="color:#48cae4;">pdf-pipeline-brainstorm</span>
+    <span class="mono" style="color:#48cae4;">04 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 05 -->
+<div class="slide-container" data-screen-label="05 AI OCR" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">Q1 · NGUỒN &amp; HÌNH THỨC</div>
+  </div>
+
+  <!-- header -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:80px; width:1700px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:18px;">
+      <span class="mono" style="font-size:18px; color:#00b4d8;">QUYẾT ĐỊNH 01</span>
+      <span class="h-label" style="font-size:14px; color:#0077b6;">— VỀ NGUỒN &amp; HÌNH THỨC NHẬP LIỆU</span>
+    </div>
+    <h1 class="h-display" style="margin:14px 0 0 0; font-size:76px; line-height:1.0; color:#0a2540;">
+      Dùng <span style="color:#0077b6;">Vision LLM</span> OCR, không dùng Tesseract.
+    </h1>
+  </div>
+
+  <!-- VS comparison -->
+  <!-- LEFT rejected -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:300px; width:760px; height:580px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 20px rgba(10,37,64,0.06); border:1px solid #e6f0f3;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:300px; width:6px; height:580px; z-index:2; background:#9da9b0; border-radius:10px 0 0 10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:330px; width:680px; z-index:10;">
+    <div style="display:inline-block; padding:6px 14px; background:#eef2f4; color:#5a7a8c; font-size:13px; font-weight:600; letter-spacing:0.06em; border-radius:4px;">PHƯƠNG ÁN A · BÁC BỎ</div>
+    <div class="h-title" style="font-size:40px; color:#0a2540; margin-top:18px; line-height:1.15;">OCR truyền thống<br><span style="color:#5a7a8c; font-weight:400; font-size:32px;">(Tesseract + pdfminer + regex)</span></div>
+
+    <div style="margin-top:24px; height:1px; background:#e6f0f3;"></div>
+
+    <div class="h-label" style="font-size:13px; color:#0077b6; margin-top:24px;">ƯU ĐIỂM</div>
+    <ul style="margin:8px 0 0 0; padding-left:22px; font-size:18px; line-height:1.55; color:#0a2540;">
+      <li>Rẻ — chạy trên CPU, ~$0 mỗi trang.</li>
+      <li>Nhanh — mili giây mỗi trang.</li>
+    </ul>
+
+    <div class="h-label" style="font-size:13px; color:#c4452f; margin-top:20px;">TẠI SAO THẤT BẠI Ở ĐÂY</div>
+    <ul style="margin:8px 0 0 0; padding-left:22px; font-size:18px; line-height:1.55; color:#0a2540;">
+      <li><strong>Cấu trúc bảng sụp đổ</strong> — bảng báo giá đa cột trở thành luồng token phẳng. Cột SKU ↔ cột giá bị xáo trộn.</li>
+      <li>Ô gộp &amp; tiêu đề xoay → thứ tự từ vô nghĩa.</li>
+      <li>PDF ảnh quét cần một engine OCR khác chồng lên, với lỗi hồi quy dấu tiếng Việt.</li>
+    </ul>
+  </div>
+
+  <!-- RIGHT chosen -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:960px; top:300px; width:840px; height:580px; z-index:1; background:#0a2540; border-radius:10px; box-shadow:0 10px 40px rgba(0,119,182,0.25);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:960px; top:300px; width:6px; height:580px; z-index:2; background:#00f0ff; border-radius:10px 0 0 10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1000px; top:330px; width:760px; z-index:10;">
+    <div style="display:inline-block; padding:6px 14px; background:#00b4d8; color:#ffffff; font-size:13px; font-weight:600; letter-spacing:0.06em; border-radius:4px;">PHƯƠNG ÁN B · ĐƯỢC CHỌN ✓</div>
+    <div class="h-title" style="font-size:40px; color:#ffffff; margin-top:18px; line-height:1.15;">Vision LLM OCR<br><span style="color:#90e0ef; font-weight:400; font-size:32px;">(GPT-4o + Document AI → Markdown)</span></div>
+
+    <div style="margin-top:24px; height:1px; background:rgba(144,224,239,0.3);"></div>
+
+    <div class="h-label" style="font-size:13px; color:#48cae4; margin-top:24px;">ƯU ĐIỂM</div>
+    <ul style="margin:8px 0 0 0; padding-left:22px; font-size:18px; line-height:1.55; color:#caf0f8;">
+      <li><strong style="color:#ffffff;">Bảo toàn cấu trúc bảng</strong> — xuất ra bảng Markdown thực với tiêu đề cột nguyên vẹn.</li>
+      <li>Đọc ảnh quét + PDF kỹ thuật số qua cùng một đường dẫn mã.</li>
+      <li>Xử lý dấu tiếng Việt + thuật ngữ chuyên ngành tự nhiên (mô hình tiên tiến).</li>
+    </ul>
+
+    <div class="h-label" style="font-size:13px; color:#ff8c42; margin-top:20px;">ĐÁNH ĐỔI</div>
+    <ul style="margin:8px 0 0 0; padding-left:22px; font-size:18px; line-height:1.55; color:#caf0f8;">
+      <li>~<strong style="color:#ffffff;">$0,01–0,03 mỗi trang</strong>, ~2–4 giây trễ.</li>
+      <li>Phụ thuộc API bên ngoài &amp; giới hạn tốc độ.</li>
+      <li><em>Giảm thiểu</em>: hash-cache (slide 07) hấp thụ 90% lần chạy lại.</li>
+    </ul>
+  </div>
+
+  <!-- bottom reasoning sentence -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:910px; width:1640px; height:70px; z-index:2; background:#caf0f8; border-radius:6px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:194px; top:928px; width:1572px; z-index:10;">
+    <p style="margin:0; font-size:22px; color:#0a2540; line-height:1.4;">
+      <strong>Tại sao X hơn Y</strong>: yêu cầu chất lượng ở cấp kho hàng; <em>rác đầu vào → rác đầu ra</em> trên cơ sở dữ liệu tồn kho là mất mát kinh doanh thực. Chi phí của sự chính xác ở đây rõ ràng thắng chi phí trích xuất rẻ nhưng sai.
+    </p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">05 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 06 -->
+<div class="slide-container" data-screen-label="06 Markdown" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">Q2 · HỢP ĐỒNG &amp; CHẤT LƯỢNG</div>
+  </div>
+
+  <!-- header -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:80px; width:1700px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:18px;">
+      <span class="mono" style="font-size:18px; color:#00b4d8;">QUYẾT ĐỊNH 02</span>
+      <span class="h-label" style="font-size:14px; color:#0077b6;">— VỀ BIỂU DIỄN TRUNG GIAN</span>
+    </div>
+    <h1 class="h-display" style="margin:14px 0 0 0; font-size:76px; line-height:1.0; color:#0a2540;">
+      Markdown là <span style="color:#0077b6;">ngôn ngữ chung</span> của pipeline.
+    </h1>
+    <p style="margin:16px 0 0 0; font-size:22px; color:#5a7a8c; max-width:1500px;">Tại sao không nhảy thẳng <span class="mono">PDF → JSON</span>? Vì bước trung gian cho chúng ta một điểm kiểm tra có thể <em>đọc</em>, cache và trích xuất lại.</p>
+  </div>
+
+  <!-- visual flow -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:380px; width:1640px; height:220px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.06);"></div>
+
+  <!-- stage 1: PDF -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:200px; top:420px; width:240px; height:140px; z-index:2; background:#eef2f4; border-radius:8px; border:2px dashed #9da9b0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:450px; width:240px; z-index:10; text-align:center;">
+    <div style="font-size:48px;">📄</div>
+    <div class="h-title" style="font-size:22px; color:#0a2540; margin-top:8px;">PDF</div>
+    <div class="mono" style="font-size:13px; color:#5a7a8c;">nhiều nhiễu, theo nhà cung cấp</div>
+  </div>
+
+  <!-- arrow + vision OCR label -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:455px; top:485px; width:140px; height:2px; z-index:2; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:585px; top:478px; width:0; height:0; z-index:2; border-left:14px solid #0077b6; border-top:8px solid transparent; border-bottom:8px solid transparent;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:455px; top:438px; width:140px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:11px; color:#0077b6;">VISION LLM</div>
+    <div class="mono" style="font-size:11px; color:#5a7a8c;">prompt sang MD</div>
+  </div>
+
+  <!-- stage 2: MD -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:610px; top:420px; width:240px; height:140px; z-index:2; background:#caf0f8; border-radius:8px; border:2px solid #00b4d8;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:610px; top:450px; width:240px; z-index:10; text-align:center;">
+    <div class="mono" style="font-size:34px; color:#0077b6; font-weight:700;">| MD |</div>
+    <div class="h-title" style="font-size:22px; color:#0a2540; margin-top:8px;">Markdown</div>
+    <div class="mono" style="font-size:13px; color:#0077b6;">bảng + tiêu đề được bảo toàn</div>
+  </div>
+
+  <!-- arrow + extractor -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:865px; top:485px; width:140px; height:2px; z-index:2; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:995px; top:478px; width:0; height:0; z-index:2; border-left:14px solid #0077b6; border-top:8px solid transparent; border-bottom:8px solid transparent;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:865px; top:438px; width:140px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:11px; color:#0077b6;">LLM TRÍCH XUẤT</div>
+    <div class="mono" style="font-size:11px; color:#5a7a8c;">kèm schema JSON</div>
+  </div>
+
+  <!-- stage 3: JSON -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1020px; top:420px; width:240px; height:140px; z-index:2; background:#0077b6; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1020px; top:450px; width:240px; z-index:10; text-align:center;">
+    <div class="mono" style="font-size:34px; color:#ffffff; font-weight:700;">{ }</div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:8px;">JSON</div>
+    <div class="mono" style="font-size:13px; color:#caf0f8;">schema nghiêm ngặt</div>
+  </div>
+
+  <!-- arrow + Pandera -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1275px; top:485px; width:140px; height:2px; z-index:2; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1405px; top:478px; width:0; height:0; z-index:2; border-left:14px solid #0077b6; border-top:8px solid transparent; border-bottom:8px solid transparent;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1275px; top:438px; width:140px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:11px; color:#0077b6;">PANDERA</div>
+    <div class="mono" style="font-size:11px; color:#5a7a8c;">kiểm duyệt &amp; cách ly</div>
+  </div>
+
+  <!-- stage 4: DB -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1430px; top:420px; width:240px; height:140px; z-index:2; background:#0a2540; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1430px; top:450px; width:240px; z-index:10; text-align:center;">
+    <div style="font-size:36px;">🗄️</div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:4px;">Cơ sở dữ liệu kho</div>
+    <div class="mono" style="font-size:13px; color:#48cae4;">DuckDB / Postgres</div>
+  </div>
+
+  <!-- bottom: 3 reasons -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:640px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#0077b6;">TẠI SAO TẦNG MD TRUNG GIAN MANG LẠI GIÁ TRỊ</div>
+  </div>
+
+  <!-- reason 1 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:684px; width:540px; height:260px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-top:4px solid #00b4d8;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:194px; top:706px; width:472px; z-index:10;">
+    <div class="h-display" style="font-size:42px; color:#00b4d8; line-height:1;">A</div>
+    <div class="h-title" style="font-size:24px; color:#0a2540; margin-top:10px; line-height:1.25;">Điểm kiểm tra đọc được bởi con người</div>
+    <p style="font-size:17px; line-height:1.55; color:#5a7a8c; margin-top:12px;">Khi trích xuất sai, kỹ sư có thể mở MD đã cache, xem mô hình thấy gì, và sửa <em>prompt</em> — không phải sửa toàn bộ pipeline.</p>
+  </div>
+
+  <!-- reason 2 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:720px; top:684px; width:540px; height:260px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-top:4px solid #0077b6;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:754px; top:706px; width:472px; z-index:10;">
+    <div class="h-display" style="font-size:42px; color:#0077b6; line-height:1;">B</div>
+    <div class="h-title" style="font-size:24px; color:#0a2540; margin-top:10px; line-height:1.25;">Cache &amp; trích xuất lại miễn phí</div>
+    <p style="font-size:17px; line-height:1.55; color:#5a7a8c; margin-top:12px;">Thay đổi schema ngày mai chỉ cần chạy lại trích xuất văn bản rẻ tiền. Chúng ta không phải trả lại phí Vision API đắt đỏ cho cùng những PDF đó.</p>
+  </div>
+
+  <!-- reason 3 -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1280px; top:684px; width:540px; height:260px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-top:4px solid #0a2540;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1314px; top:706px; width:472px; z-index:10;">
+    <div class="h-display" style="font-size:42px; color:#0a2540; line-height:1;">C</div>
+    <div class="h-title" style="font-size:24px; color:#0a2540; margin-top:10px; line-height:1.25;">Tái sử dụng bổ sung</div>
+    <p style="font-size:17px; line-height:1.55; color:#5a7a8c; margin-top:12px;">Tầng MD sẵn sàng cho RAG ngay lập tức. Một sản phẩm thứ hai — tìm kiếm ngữ nghĩa trên lịch sử báo giá — gần như miễn phí.</p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">06 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 07 -->
+<div class="slide-container" data-screen-label="07 Cost Cache" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">Q3 · CHI PHÍ &amp; VẬN HÀNH</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:80px; width:1700px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:18px;">
+      <span class="mono" style="font-size:18px; color:#00b4d8;">QUYẾT ĐỊNH 03</span>
+      <span class="h-label" style="font-size:14px; color:#0077b6;">— VỀ CHI PHÍ &amp; VẬN HÀNH Ở QUY MÔ LỚN</span>
+    </div>
+    <h1 class="h-display" style="margin:14px 0 0 0; font-size:72px; line-height:1.0; color:#0a2540;">
+      Cache OCR bằng hash — hoặc hóa đơn <span style="color:#0077b6;">nuốt chửng dự án</span>.
+    </h1>
+  </div>
+
+  <!-- left: cost donut -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:320px; width:680px; height:620px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.06);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:350px; width:600px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#0077b6;">PHÂN TÍCH CHI PHÍ PIPELINE @ 10K TỆP/QUÝ</div>
+    <div class="h-title" style="font-size:30px; color:#0a2540; margin-top:8px; line-height:1.2;">80% chi phí nằm ở <em>một</em> bước.</div>
+  </div>
+
+  <!-- donut chart -->
+  <div data-object="true" data-object-type="chart" style="position:absolute; left:240px; top:480px; width:300px; height:300px; z-index:10;">
+    <svg viewBox="0 0 200 200" width="300" height="300">
+      <!-- background ring -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#eef2f4" stroke-width="36"/>
+      <!-- 80% Vision API segment (deep ocean) — circumference = 2πr = 502.65; 80% = 402.12 -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#0077b6" stroke-width="36"
+              stroke-dasharray="402.12 502.65"
+              transform="rotate(-90 100 100)"/>
+      <!-- 12% extraction segment -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#00b4d8" stroke-width="36"
+              stroke-dasharray="60.32 502.65"
+              stroke-dashoffset="-402.12"
+              transform="rotate(-90 100 100)"/>
+      <!-- 5% storage -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#48cae4" stroke-width="36"
+              stroke-dasharray="25.13 502.65"
+              stroke-dashoffset="-462.44"
+              transform="rotate(-90 100 100)"/>
+      <!-- 3% other -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#caf0f8" stroke-width="36"
+              stroke-dasharray="15.08 502.65"
+              stroke-dashoffset="-487.57"
+              transform="rotate(-90 100 100)"/>
+
+      <text x="100" y="98" text-anchor="middle" font-family="Inter Tight" font-size="34" font-weight="800" fill="#0a2540">80%</text>
+      <text x="100" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#5a7a8c">Vision OCR</text>
+    </svg>
+  </div>
+
+  <!-- legend -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:570px; top:500px; width:240px; z-index:10;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <div style="width:14px; height:14px; background:#0077b6; border-radius:3px;"></div>
+      <div><div class="h-title" style="font-size:18px; color:#0a2540;">Vision OCR</div><div style="font-size:13px; color:#5a7a8c;" class="mono">80% · ~$2.400/quý</div></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <div style="width:14px; height:14px; background:#00b4d8; border-radius:3px;"></div>
+      <div><div class="h-title" style="font-size:18px; color:#0a2540;">Trích xuất LLM</div><div style="font-size:13px; color:#5a7a8c;" class="mono">12% · ~$360/quý</div></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <div style="width:14px; height:14px; background:#48cae4; border-radius:3px;"></div>
+      <div><div class="h-title" style="font-size:18px; color:#0a2540;">Lưu trữ</div><div style="font-size:13px; color:#5a7a8c;" class="mono">5% · ~$150/quý</div></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:14px; height:14px; background:#caf0f8; border-radius:3px; border:1px solid #90e0ef;"></div>
+      <div><div class="h-title" style="font-size:18px; color:#0a2540;">Tính toán / khác</div><div style="font-size:13px; color:#5a7a8c;" class="mono">3% · ~$90/quý</div></div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:830px; width:600px; z-index:10;">
+    <p style="margin:0; font-size:16px; color:#5a7a8c; line-height:1.5;"><em>Số liệu tham khảo cho ~10K PDF · ~3 trang trung bình. Chi phí chính xác phụ thuộc vào loại nhà cung cấp và tần suất chạy lại, đó chính là lý do chúng ta cache.</em></p>
+  </div>
+
+  <!-- right: the cache design -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:880px; top:320px; width:920px; height:620px; z-index:1; background:#0a2540; border-radius:10px;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:920px; top:350px; width:840px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#48cae4;">ĐÒN BẨY — CACHE OCR THEO HASH</div>
+    <div class="h-title" style="font-size:32px; color:#ffffff; margin-top:8px; line-height:1.2;">Idempotent ở cấp tệp.</div>
+  </div>
+
+  <!-- code-like block -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:920px; top:460px; width:840px; height:230px; z-index:2; background:#051d2e; border-radius:6px; border:1px solid #0d3553;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:946px; top:480px; width:790px; z-index:10;">
+<pre class="mono" style="margin:0; font-size:16px; line-height:1.65; color:#caf0f8;"><span style="color:#48cae4;"># silver/ocr_stage.py</span>
+key = <span style="color:#00f0ff;">sha256</span>(pdf_bytes).hexdigest()
+
+<span style="color:#48cae4;">if</span> cache.exists(key):
+    md = cache.get(key)            <span style="color:#5a7a8c;"># $0 — re-run cost = 0</span>
+<span style="color:#48cae4;">else</span>:
+    md = vision_llm.ocr_to_md(pdf)
+    cache.put(key, md)             <span style="color:#5a7a8c"># pay once, forever</span>
+
+extract(md)  → validate(json)  → load(db)</pre>
+  </div>
+
+  <!-- impact bullets -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:920px; top:720px; width:840px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#48cae4; margin-bottom:14px;">ĐIỀU NÀY MANG LẠI</div>
+    <ul style="margin:0; padding-left:22px; font-size:19px; line-height:1.7; color:#caf0f8;">
+      <li><strong style="color:#ffffff;">Thay đổi schema là miễn phí</strong> — trích xuất lại từ MD đã cache, không bao giờ OCR lại.</li>
+      <li><strong style="color:#ffffff;">Đổ dữ liệu an toàn</strong> — cùng hash → cùng kết quả, idempotent.</li>
+      <li><strong style="color:#ffffff;">Nút thắt chuyển</strong> từ chi phí sang tốc độ phát triển.</li>
+    </ul>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">07 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 08 -->
+<div class="slide-container" data-screen-label="08 Vietnamese" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">Q4 · BỐI CẢNH VIỆT NAM</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:80px; width:1700px; z-index:10;">
+    <div style="display:flex; align-items:baseline; gap:18px;">
+      <span class="mono" style="font-size:18px; color:#00b4d8;">QUYẾT ĐỊNH 04</span>
+      <span class="h-label" style="font-size:14px; color:#0077b6;">— VỀ BỐI CẢNH ĐỊA PHƯƠNG</span>
+    </div>
+    <h1 class="h-display" style="margin:14px 0 0 0; font-size:72px; line-height:1.0; color:#0a2540;">
+      Chuẩn hóa, đừng <span style="color:#0077b6;">tin</span> cách viết của nhà cung cấp.
+    </h1>
+    <p style="margin:16px 0 0 0; font-size:22px; color:#5a7a8c; max-width:1500px;">Từ điển SKU tiếng Việt &amp; bảng ánh xạ bí danh là sự khác biệt giữa DB hoạt động và một mớ trùng lặp.</p>
+  </div>
+
+  <!-- example of canonicalization -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:360px; width:1640px; height:340px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.06);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:390px; width:1560px; z-index:10;">
+    <div class="h-label" style="font-size:14px; color:#0077b6;">VÍ DỤ THỰC TẾ — MỘT LINH KIỆN, NĂM CÁCH VIẾT CỦA NHÀ CUNG CẤP</div>
+  </div>
+
+  <!-- LHS: vendor names -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:200px; top:440px; width:760px; z-index:10;">
+    <div class="h-label" style="font-size:12px; color:#5a7a8c; margin-bottom:14px;">CHUỖI GỐC THẤY TRONG PDF</div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="mono" style="padding:12px 18px; background:#f0f9fb; border-radius:6px; font-size:18px; color:#0a2540;">"Cáp quang singlemode 4 core"</div>
+      <div class="mono" style="padding:12px 18px; background:#f0f9fb; border-radius:6px; font-size:18px; color:#0a2540;">"Cap quang 4FO SM"</div>
+      <div class="mono" style="padding:12px 18px; background:#f0f9fb; border-radius:6px; font-size:18px; color:#0a2540;">"Optical fiber cable 4-core, single-mode"</div>
+      <div class="mono" style="padding:12px 18px; background:#f0f9fb; border-radius:6px; font-size:18px; color:#0a2540;">"cap-quang-sm-4c"</div>
+      <div class="mono" style="padding:12px 18px; background:#f0f9fb; border-radius:6px; font-size:18px; color:#0a2540;">"Cáp SM 4 sợi (9/125µm)"</div>
+    </div>
+  </div>
+
+  <!-- arrow -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:980px; top:550px; width:80px; height:2px; z-index:5; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1050px; top:543px; width:0; height:0; z-index:5; border-left:14px solid #0077b6; border-top:8px solid transparent; border-bottom:8px solid transparent;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:970px; top:510px; width:120px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:11px; color:#0077b6;">CHUẨN HÓA</div>
+    <div class="mono" style="font-size:11px; color:#5a7a8c;">LLM + bảng bí danh</div>
+  </div>
+
+  <!-- RHS: canonical SKU -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1080px; top:460px; width:680px; height:220px; z-index:5; background:linear-gradient(135deg, #0077b6 0%, #0a2540 100%); border-radius:8px; box-shadow:0 8px 30px rgba(0,119,182,0.25);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1110px; top:482px; width:620px; z-index:10;">
+    <div class="h-label" style="font-size:12px; color:#48cae4;">SKU CHUẨN</div>
+    <div class="mono" style="font-size:32px; color:#ffffff; margin-top:14px; font-weight:600;">FOC-SM-4C-9-125</div>
+
+    <div style="margin-top:18px; display:grid; grid-template-columns: 1fr 1fr; gap:6px 24px; font-size:15px;">
+      <div style="color:#90e0ef;">dòng</div><div class="mono" style="color:#ffffff;">FOC (cáp quang)</div>
+      <div style="color:#90e0ef;">loại</div><div class="mono" style="color:#ffffff;">SM (single-mode)</div>
+      <div style="color:#90e0ef;">số lõi</div><div class="mono" style="color:#ffffff;">4</div>
+      <div style="color:#90e0ef;">thông số</div><div class="mono" style="color:#ffffff;">9/125 µm</div>
+    </div>
+  </div>
+
+  <!-- bottom three columns: techniques -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:740px; width:520px; height:230px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-left:4px solid #00b4d8;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:198px; top:760px; width:454px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#0077b6;">KỸ THUẬT 1</div>
+    <div class="h-title" style="font-size:22px; color:#0a2540; margin-top:8px; line-height:1.25;">Từ điển bí danh được quản lý</div>
+    <p style="font-size:16px; line-height:1.55; color:#5a7a8c; margin-top:10px;">Tệp YAML được duy trì cùng bộ phận mua sắm — nguồn sự thật duy nhất cho "chuỗi này ⇒ SKU đó". Có phiên bản trong git. Được xem xét khi nhà cung cấp mới tham gia.</p>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:700px; top:740px; width:520px; height:230px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-left:4px solid #0077b6;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:738px; top:760px; width:454px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#0077b6;">KỸ THUẬT 2</div>
+    <div class="h-title" style="font-size:22px; color:#0a2540; margin-top:8px; line-height:1.25;">LLM làm bộ khớp mờ</div>
+    <p style="font-size:16px; line-height:1.55; color:#5a7a8c; margin-top:10px;">Với các trường hợp không khớp, prompt mô hình với danh sách ứng viên + chuỗi gốc. Nếu độ tin cậy &lt; ngưỡng → <strong>cách ly</strong> để đánh giá thủ công, không bao giờ tự đoán.</p>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1240px; top:740px; width:560px; height:230px; z-index:1; background:#ffffff; border-radius:8px; box-shadow:0 4px 18px rgba(10,37,64,0.06); border-left:4px solid #0a2540;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1278px; top:760px; width:494px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#0077b6;">KỸ THUẬT 3</div>
+    <div class="h-title" style="font-size:22px; color:#0a2540; margin-top:8px; line-height:1.25;">Tuân thủ PDPL về lưu trữ</div>
+    <p style="font-size:16px; line-height:1.55; color:#5a7a8c; margin-top:10px;">PDF báo giá có thể chứa thông tin cá nhân của nhà cung cấp (Luật 91/2025). Tầng Bronze được mã hóa khi lưu trữ; trường PII được loại bỏ trước khi vào cơ sở dữ liệu phân tích.</p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">08 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 09 -->
+<div class="slide-container" data-screen-label="09 Rejected" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#0a2540;">
+
+  <!-- ambient -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:-200px; top:600px; width:1400px; height:600px; z-index:1; opacity:0.15; background: radial-gradient(ellipse 800px 300px at 50% 0%, #ff8c42 0%, transparent 70%);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:100px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#ff8c42; margin-bottom:14px;">— BƯỚC 02 · PHƯƠNG ÁN BỊ BÁC BỎ</div>
+    <h1 class="h-display" style="margin:0; font-size:88px; line-height:1.0; color:#ffffff;">
+      Tại sao chúng ta nói <span style="text-decoration:line-through; text-decoration-color:#ff8c42; text-decoration-thickness:6px;">không</span> với agent cục bộ.
+    </h1>
+    <p style="margin:18px 0 0 0; font-size:24px; color:#caf0f8; max-width:1500px; font-weight:300;">Chỉ rõ nhánh bị bác bỏ — cùng lý do thực tế — là một phần của đánh giá. Đây là phương án chúng ta cân nhắc kỹ nhất, và tại sao nó thua.</p>
+  </div>
+
+  <!-- big rejected card -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:380px; width:1640px; height:540px; z-index:2; background:rgba(255,255,255,0.04); border:1px solid rgba(255,140,66,0.4); border-radius:12px;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:180px; top:410px; width:1560px; z-index:10;">
+    <div style="display:inline-block; padding:8px 18px; background:rgba(255,140,66,0.15); color:#ff8c42; font-size:14px; font-weight:700; letter-spacing:0.08em; border-radius:4px;">PHƯƠNG ÁN BỊ BÁC BỎ</div>
+    <div class="h-title" style="font-size:48px; color:#ffffff; margin-top:18px; line-height:1.15;">Huấn luyện &amp; tự chạy agent OCR + trích xuất cục bộ<br><span style="color:#90e0ef; font-weight:400; font-size:32px;">(layout-LMv3 / Donut / Surya fine-tuned trên PDF của chúng ta, phục vụ trên GPU)</span></div>
+  </div>
+
+  <!-- 3 reasons grid -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:180px; top:600px; width:500px; height:280px; z-index:5; background:rgba(255,255,255,0.06); border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:214px; top:624px; width:436px; z-index:10;">
+    <div class="h-display" style="font-size:52px; color:#ff8c42; line-height:1;">1</div>
+    <div class="h-label" style="font-size:13px; color:#90e0ef; margin-top:14px;">THỜI GIAN RA THỊ TRƯỜNG</div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:8px; line-height:1.3;">Nhiều tháng gán nhãn trước slide 1 của đánh giá.</div>
+    <p style="font-size:16px; line-height:1.55; color:#caf0f8; margin-top:12px;">API Vision LLM đưa chúng ta từ PDF → MD ngay ngày đầu. Mô hình fine-tuned cần hàng nghìn mẫu được gán nhãn — và chính nhãn cần một pipeline hoạt động.</p>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:710px; top:600px; width:500px; height:280px; z-index:5; background:rgba(255,255,255,0.06); border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:744px; top:624px; width:436px; z-index:10;">
+    <div class="h-display" style="font-size:52px; color:#ff8c42; line-height:1;">2</div>
+    <div class="h-label" style="font-size:13px; color:#90e0ef; margin-top:14px;">TRẦN CHẤT LƯỢNG</div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:8px; line-height:1.3;">Mô hình tiên tiến vẫn thắng trên tiếng Việt + bảng phức tạp.</div>
+    <p style="font-size:16px; line-height:1.55; color:#caf0f8; margin-top:12px;">Mô hình OCR/VLM mã nguồn mở kém hơn về dấu tiếng Việt &amp; bảng ô gộp. Yêu cầu chất lượng là ≥99% — bắt đầu <em>dưới</em> nền tảng tiên tiến là nước đi kém.</p>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1240px; top:600px; width:500px; height:280px; z-index:5; background:rgba(255,255,255,0.06); border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1274px; top:624px; width:436px; z-index:10;">
+    <div class="h-display" style="font-size:52px; color:#ff8c42; line-height:1;">3</div>
+    <div class="h-label" style="font-size:13px; color:#90e0ef; margin-top:14px;">GPU CHI PHÍ CỐ ĐỊNH</div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:8px; line-height:1.3;">Trả tiền thuê ngay cả khi không có PDF.</div>
+    <p style="font-size:16px; line-height:1.55; color:#caf0f8; margin-top:12px;">Lưu lượng mua sắm đột biến — quý bận, tuần vắng. GPU đặt trước tính tiền 24/7. Chi phí API <em>tỷ lệ với sử dụng</em>, và cache của chúng ta làm phẳng đỉnh.</p>
+  </div>
+
+  <!-- footer reasoning -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:950px; width:1640px; height:50px; z-index:5; background:rgba(72,202,228,0.1); border-radius:4px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:170px; top:962px; width:1580px; z-index:10;">
+    <p style="margin:0; font-size:20px; color:#caf0f8; line-height:1.3;">
+      <strong style="color:#48cae4;">Mở lại quyết định khi:</strong> &nbsp;chi phí API hàng tháng &gt; ½ chi phí kỹ sư FTE, HOẶC loại nhà cung cấp ổn định để fine-tune có phạm vi giới hạn. Cho đến lúc đó — thuê trí tuệ.
+    </p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono" style="color:#48cae4;">pdf-pipeline-brainstorm</span>
+    <span class="mono" style="color:#48cae4;">09 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 10 -->
+<div class="slide-container" data-screen-label="10 Architecture" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">BƯỚC 03 · KIẾN TRÚC</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:60px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#0077b6; margin-bottom:10px;">— MỘT PHÁC ĐỒ KIẾN TRÚC (MEDALLION)</div>
+    <h1 class="h-display" style="margin:0; font-size:64px; line-height:1.0; color:#0a2540;">
+      Bronze → Silver → Gold, với một <span style="color:#0077b6;">cổng chất lượng</span> và một <span style="color:#0077b6;">cache</span>.
+    </h1>
+  </div>
+
+  <!-- the diagram canvas -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:260px; width:1640px; height:620px; z-index:1; background:#ffffff; border-radius:12px; box-shadow:0 6px 30px rgba(10,37,64,0.08);"></div>
+
+  <!-- BRONZE LANE -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:200px; top:300px; width:420px; height:540px; z-index:2; background:linear-gradient(180deg, #fff8f0 0%, #fff 100%); border-radius:10px; border:1px solid #f4d4b8;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:218px; top:316px; width:384px; z-index:10;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:14px; height:14px; border-radius:50%; background:#c97a3c;"></div>
+      <span class="h-label" style="font-size:13px; color:#a05b22;">BRONZE — GỐC</span>
+    </div>
+    <div class="h-title" style="font-size:24px; color:#0a2540; margin-top:14px; line-height:1.2;">PDF gốc, nguyên vẹn.</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:240px; top:420px; width:340px; height:80px; z-index:5; background:#ffffff; border:2px dashed #c97a3c; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:260px; top:438px; width:300px; z-index:10;">
+    <div class="mono" style="font-size:15px; color:#0a2540;">s3://bronze/yyyy/mm/&lt;sha256&gt;.pdf</div>
+    <div style="font-size:13px; color:#5a7a8c; margin-top:6px;">Nguồn sự thật · bất biến · mã hóa theo PDPL</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:218px; top:540px; width:384px; z-index:10;">
+    <div class="h-label" style="font-size:12px; color:#a05b22;">TÍNH CHẤT</div>
+    <ul style="margin:8px 0 0 0; padding-left:18px; font-size:15px; line-height:1.55; color:#0a2540;">
+      <li>Ghi một lần, không bao giờ chỉnh sửa.</li>
+      <li>Hash = khóa chính cho mọi thứ phía sau.</li>
+      <li>Cho phép phát lại toàn bộ pipeline bất cứ lúc nào.</li>
+    </ul>
+  </div>
+
+  <!-- arrow bronze→silver -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:625px; top:565px; width:50px; height:2px; z-index:5; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:670px; top:558px; width:0; height:0; z-index:5; border-left:12px solid #0077b6; border-top:7px solid transparent; border-bottom:7px solid transparent;"></div>
+
+  <!-- SILVER LANE -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:680px; top:300px; width:680px; height:540px; z-index:2; background:linear-gradient(180deg, #f0f9fb 0%, #fff 100%); border-radius:10px; border:1px solid #90e0ef;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:698px; top:316px; width:644px; z-index:10;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:14px; height:14px; border-radius:50%; background:#0077b6;"></div>
+      <span class="h-label" style="font-size:13px; color:#0077b6;">SILVER — XỬ LÝ</span>
+    </div>
+    <div class="h-title" style="font-size:24px; color:#0a2540; margin-top:14px; line-height:1.2;">Ba giai đoạn, tất cả đều idempotent.</div>
+  </div>
+
+  <!-- Stage 1: OCR with cache -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:710px; top:400px; width:620px; height:110px; z-index:5; background:#ffffff; border:1px solid #caf0f8; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:730px; top:416px; width:580px; z-index:10;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <span class="h-title" style="font-size:18px; color:#0a2540;">① Vision-LLM OCR → Markdown</span>
+      <span class="mono" style="font-size:12px; color:#0077b6; background:#caf0f8; padding:3px 10px; border-radius:10px;">⚡ hash-cache</span>
+    </div>
+    <div style="font-size:14px; color:#5a7a8c; margin-top:8px;">Bỏ qua nếu <span class="mono">cache[sha256]</span> trúng. Nếu không gọi API, lưu kết quả. <strong style="color:#0a2540;">80% chi phí nằm ở đây.</strong></div>
+  </div>
+
+  <!-- Stage 2: Extract -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:710px; top:525px; width:620px; height:110px; z-index:5; background:#ffffff; border:1px solid #caf0f8; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:730px; top:541px; width:580px; z-index:10;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <span class="h-title" style="font-size:18px; color:#0a2540;">② LLM extract → JSON (schema-enforced)</span>
+      <span class="mono" style="font-size:12px; color:#5a7a8c;">cheap re-run</span>
+    </div>
+    <div style="font-size:14px; color:#5a7a8c; margin-top:8px;">Schema Pydantic. Tool-calling / đầu ra có cấu trúc. SKU được chuẩn hóa qua bảng bí danh.</div>
+  </div>
+
+  <!-- Stage 3: Validate -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:710px; top:650px; width:620px; height:170px; z-index:5; background:#ffffff; border:2px solid #00b4d8; border-radius:8px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:730px; top:668px; width:580px; z-index:10;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <span class="h-title" style="font-size:18px; color:#0a2540;">③ Pandera quality gate</span>
+      <span class="mono" style="font-size:12px; color:#00b4d8; background:#caf0f8; padding:3px 10px; border-radius:10px;">🚦 the blocker</span>
+    </div>
+    <div style="display:flex; gap:14px; margin-top:14px;">
+      <div style="flex:1; padding:10px 12px; background:#e6f9ed; border-radius:6px;">
+        <div class="h-label" style="font-size:11px; color:#2a8a3f;">ĐẠT →</div>
+        <div style="font-size:14px; color:#0a2540; margin-top:4px;">Đưa lên Gold để nạp DB</div>
+      </div>
+      <div style="flex:1; padding:10px 12px; background:#fff0e6; border-radius:6px;">
+        <div class="h-label" style="font-size:11px; color:#a04a1a;">TRƯỢT →</div>
+        <div style="font-size:14px; color:#0a2540; margin-top:4px;"><span class="mono">silver/quarantine/</span> · đánh giá thủ công · cảnh báo khi tăng đột biến</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- arrow silver→gold -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1365px; top:565px; width:50px; height:2px; z-index:5; background:#0077b6;"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1410px; top:558px; width:0; height:0; z-index:5; border-left:12px solid #0077b6; border-top:7px solid transparent; border-bottom:7px solid transparent;"></div>
+
+  <!-- GOLD LANE -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1420px; top:300px; width:340px; height:540px; z-index:2; background:linear-gradient(180deg, #0a2540 0%, #0d3553 100%); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1438px; top:316px; width:304px; z-index:10;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:14px; height:14px; border-radius:50%; background:#f4c542;"></div>
+      <span class="h-label" style="font-size:13px; color:#f4c542;">GOLD — CÓ CẤU TRÚC</span>
+    </div>
+    <div class="h-title" style="font-size:22px; color:#ffffff; margin-top:14px; line-height:1.2;">Cơ sở dữ liệu kho &amp; tầng phục vụ.</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1442px; top:430px; width:296px; height:60px; z-index:5; background:rgba(255,255,255,0.06); border:1px solid #48cae4; border-radius:6px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1462px; top:443px; width:256px; z-index:10;">
+    <div class="mono" style="font-size:14px; color:#ffffff;">postgres.inventory</div>
+    <div style="font-size:12px; color:#90e0ef; margin-top:4px;">bảng SKU chuẩn</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1442px; top:510px; width:296px; height:60px; z-index:5; background:rgba(255,255,255,0.06); border:1px solid #48cae4; border-radius:6px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1462px; top:523px; width:256px; z-index:10;">
+    <div class="mono" style="font-size:14px; color:#ffffff;">duckdb.price_history</div>
+    <div style="font-size:12px; color:#90e0ef; margin-top:4px;">phân tích / BI</div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1442px; top:590px; width:296px; height:60px; z-index:5; background:rgba(255,255,255,0.06); border:1px solid #48cae4; border-radius:6px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1462px; top:603px; width:256px; z-index:10;">
+    <div class="mono" style="font-size:14px; color:#ffffff;">md_corpus / RAG</div>
+    <div style="font-size:12px; color:#90e0ef; margin-top:4px;">tái sử dụng bổ sung (slide 06)</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:1438px; top:680px; width:304px; z-index:10;">
+    <div class="h-label" style="font-size:12px; color:#48cae4;">PHỤC VỤ</div>
+    <ul style="margin:8px 0 0 0; padding-left:18px; font-size:14px; line-height:1.55; color:#caf0f8;">
+      <li>Tìm kiếm mua sắm</li>
+      <li>Tra cứu tồn kho</li>
+      <li>Phân tích giá nhà cung cấp</li>
+    </ul>
+  </div>
+
+  <!-- bottom captions -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:910px; width:1640px; z-index:10; display:flex; justify-content:space-between; align-items:center;">
+    <p style="margin:0; font-size:18px; color:#0a2540;"><strong>Chạy lại an toàn:</strong> &nbsp;khóa hash + các giai đoạn idempotent có nghĩa là đổ dữ liệu 10K tệp không OCR lại tệp nào.</p>
+    <p style="margin:0; font-size:18px; color:#0a2540;"><strong>Tín hiệu trực đêm:</strong> &nbsp;tỷ lệ cách ly &gt; 5% trang → PagerDuty — trôi schema, không phải lỗi người.</p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">10 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 11 -->
+<div class="slide-container" data-screen-label="11 Summary" style="position:relative; width:1920px; height:1080px; overflow:hidden; background:#f0f9fb;">
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:0; top:0; width:80px; height:1080px; z-index:1; background: linear-gradient(180deg, #0a2540 0%, #0077b6 100%);"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:0; top:120px; width:80px; z-index:10; text-align:center;">
+    <div class="h-label" style="font-size:14px; color:#48cae4; writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block;">ĐÁNH ĐỔI · TỔNG QUAN</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:80px; width:1700px; z-index:10;">
+    <div class="h-label" style="font-size:18px; color:#0077b6; margin-bottom:14px;">— SỔ TAY QUYẾT ĐỊNH</div>
+    <h1 class="h-display" style="margin:0; font-size:76px; line-height:1.0; color:#0a2540;">
+      Năm quyết định, mỗi cái có đánh đổi <span style="color:#0077b6;">rõ ràng</span>.
+    </h1>
+    <p style="margin:16px 0 0 0; font-size:22px; color:#5a7a8c;">Đọc ngang mỗi hàng: câu hỏi · chúng ta chọn gì · chúng ta từ bỏ gì · tại sao X hơn Y.</p>
+  </div>
+
+  <!-- table -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:340px; width:1640px; height:600px; z-index:1; background:#ffffff; border-radius:10px; box-shadow:0 4px 24px rgba(10,37,64,0.06);"></div>
+
+  <!-- header row -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:160px; top:340px; width:1640px; height:62px; z-index:2; background:#0a2540; border-radius:10px 10px 0 0;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:362px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:13px;">
+      <div class="h-label" style="color:#48cae4;">#</div>
+      <div class="h-label" style="color:#48cae4;">CÂU HỎI</div>
+      <div class="h-label" style="color:#48cae4;">CHỌN</div>
+      <div class="h-label" style="color:#48cae4;">TỪ BỎ</div>
+      <div class="h-label" style="color:#48cae4;">TẠI SAO X HƠN Y</div>
+    </div>
+  </div>
+
+  <!-- row 1 -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:430px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:17px; line-height:1.4; color:#0a2540;">
+      <div class="mono" style="color:#0077b6; font-weight:700;">Q1</div>
+      <div><strong>Engine OCR</strong><br><span style="font-size:14px; color:#5a7a8c;">Nguồn &amp; hình thức</span></div>
+      <div style="color:#0077b6;"><strong>Vision LLM → MD</strong></div>
+      <div style="color:#5a7a8c;">$0,01–0,03/trang &amp; độ trễ</div>
+      <div>Cấu trúc bảng là tài sản; OCR đơn thuần phá hủy nó.</div>
+    </div>
+  </div>
+
+  <!-- divider -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:180px; top:530px; width:1600px; height:1px; z-index:2; background:#e6f0f3;"></div>
+
+  <!-- row 2 -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:548px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:17px; line-height:1.4; color:#0a2540;">
+      <div class="mono" style="color:#0077b6; font-weight:700;">Q2</div>
+      <div><strong>Định dạng trung gian</strong><br><span style="font-size:14px; color:#5a7a8c;">Hợp đồng &amp; chất lượng</span></div>
+      <div style="color:#0077b6;"><strong>Tầng trung gian Markdown</strong></div>
+      <div style="color:#5a7a8c;">Một giai đoạn thêm để duy trì</div>
+      <div>Gỡ lỗi được + cache được + tái sử dụng cho RAG.</div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:180px; top:638px; width:1600px; height:1px; z-index:2; background:#e6f0f3;"></div>
+
+  <!-- row 3 -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:656px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:17px; line-height:1.4; color:#0a2540;">
+      <div class="mono" style="color:#0077b6; font-weight:700;">Q3</div>
+      <div><strong>Đòn bẩy chi phí</strong><br><span style="font-size:14px; color:#5a7a8c;">Chi phí &amp; vận hành</span></div>
+      <div style="color:#0077b6;"><strong>Hash-cache theo sha256</strong></div>
+      <div style="color:#5a7a8c;">Chi phí lưu trữ (≈5% tổng)</div>
+      <div>OCR lại ≈ $0 khi đổ dữ liệu; nút thắt chuyển sang tốc độ phát triển.</div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:180px; top:746px; width:1600px; height:1px; z-index:2; background:#e6f0f3;"></div>
+
+  <!-- row 4 -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:764px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:17px; line-height:1.4; color:#0a2540;">
+      <div class="mono" style="color:#0077b6; font-weight:700;">Q4</div>
+      <div><strong>Tầng đặc thù VN</strong><br><span style="font-size:14px; color:#5a7a8c;">Bối cảnh địa phương</span></div>
+      <div style="color:#0077b6;"><strong>Từ điển bí danh + LLM khớp mờ + cách ly</strong></div>
+      <div style="color:#5a7a8c;">Duy trì từ điển (bộ phận mua sắm phụ trách)</div>
+      <div>Ngăn trùng lặp SKU đầu độc cơ sở dữ liệu kho.</div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:180px; top:854px; width:1600px; height:1px; z-index:2; background:#e6f0f3;"></div>
+
+  <!-- row 5 -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:190px; top:872px; width:1580px; z-index:10;">
+    <div style="display:grid; grid-template-columns: 70px 320px 1fr 1fr 1fr; gap:24px; font-size:17px; line-height:1.4; color:#0a2540;">
+      <div class="mono" style="color:#0077b6; font-weight:700;">Q5</div>
+      <div><strong>Nhánh bị bác bỏ</strong><br><span style="font-size:14px; color:#5a7a8c;">Ngữ nghĩa thất bại</span></div>
+      <div style="color:#c4452f;"><strong>Agent tự chạy cục bộ</strong> ✗</div>
+      <div style="color:#5a7a8c;">Tùy chọn chi phí dài hạn</div>
+      <div>Nhiều tháng gán nhãn + trần thấp hơn + GPU thuê 24/7.</div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:160px; top:1020px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px; color:#5a7a8c;">
+    <span class="mono">pdf-pipeline-brainstorm</span>
+    <span class="mono">11 / 12</span>
+  </div>
+
+</div>
+
+<!-- Slide 12 -->
+<div class="slide-container" data-screen-label="12 Closing" style="position:relative; width:1920px; height:1080px; overflow:hidden; background: radial-gradient(ellipse 1400px 900px at 25% 70%, #0d4a6e 0%, #0a2540 45%, #051d2e 100%);">
+
+  <!-- ambient waves -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:-200px; top:600px; width:2400px; height:600px; z-index:1; opacity:0.18; background: radial-gradient(ellipse 1000px 300px at 50% 0%, #00b4d8 0%, transparent 70%);"></div>
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:1300px; top:-150px; width:700px; height:700px; z-index:1; border-radius:50%; background: radial-gradient(circle, rgba(72,202,228,0.25) 0%, transparent 65%); filter: blur(30px);"></div>
+
+  <!-- top label -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:120px; width:800px; z-index:10; display:flex; align-items:center; gap:18px;">
+    <div style="width:48px; height:2px; background:#00b4d8;"></div>
+    <span class="h-label" style="font-size:18px; color:#90e0ef;">SẢN PHẨM · BONUS / DESIGN.MD</span>
+  </div>
+
+  <!-- main message -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:210px; width:1640px; z-index:10;">
+    <h1 class="h-display" style="margin:0; font-size:120px; line-height:0.98; color:#ffffff;">
+      Đánh giá thắng<br>
+      <span style="background: linear-gradient(90deg, #00f0ff 0%, #90e0ef 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">sơ đồ hoàn hảo.</span>
+    </h1>
+  </div>
+
+  <!-- subtitle -->
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:580px; width:1400px; z-index:10;">
+    <p style="margin:0; font-size:26px; line-height:1.45; color:#caf0f8; font-weight:300;">
+      Chúng ta chỉ rõ 4 ràng buộc, chọn 5 câu hỏi mang trọng tải, đưa ra 4 đánh đổi rõ ràng,<br>
+      và bác bỏ 1 phương án vì lý do cụ thể. Đó là tiêu chí đánh giá bonus.
+    </p>
+  </div>
+
+  
+
+  <!-- closing quote -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:960px; top:760px; width:820px; height:200px; z-index:2; background:linear-gradient(135deg, #0077b6 0%, #00b4d8 100%); border-radius:10px;"></div>
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:996px; top:786px; width:752px; z-index:10;">
+    <div class="h-label" style="font-size:13px; color:#caf0f8;">NGUYÊN TẮC CỐT LÕI</div>
+    <p style="margin:14px 0 0 0; font-size:24px; line-height:1.4; color:#ffffff; font-style:italic;">
+      "Kỹ thuật dữ liệu thực sự không có bài toán sẵn —<br>đó là đánh giá trong mơ hồ."
+    </p>
+    
+  </div>
+
+  <!-- bottom strip -->
+  <div data-object="true" data-object-type="shape" style="position:absolute; left:140px; top:1000px; width:1640px; height:1px; z-index:5; background: linear-gradient(90deg, #00b4d8 0%, rgba(0,180,216,0.15) 100%);"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute; left:140px; top:1030px; width:1700px; z-index:10; display:flex; justify-content:space-between; font-size:14px;">
+    <span class="mono" style="color:#48cae4;">pdf-pipeline-brainstorm</span>
+    <span class="mono" style="color:#48cae4;">12 / 12 · END</span>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+(function(){
+  var slides = document.querySelectorAll('.slide-container');
+  var total = slides.length;
+  var current = 0;
+  var bar = document.getElementById('progress-bar');
+  var counter = document.getElementById('counter');
+  var hint = document.getElementById('hint');
+
+  function show(n) {
+    if (n < 0) n = 0;
+    if (n >= total) n = total - 1;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    bar.style.width = ((current + 1) / total * 100) + '%';
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    scale();
+  }
+
+  function scale() {
+    var s = slides[current];
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var sw = 1920, sh = 1080;
+    var ratio = Math.min(vw / sw, vh / sh);
+    s.style.transform = 'scale(' + ratio + ')';
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (e.clientX > window.innerWidth / 2) next(); else prev();
+  });
+
+  window.addEventListener('resize', scale);
+
+  setTimeout(function() { hint.classList.add('hidden'); }, 2000);
+
+  show(0);
+})();
+</script>
+
+</body>
+</html>
